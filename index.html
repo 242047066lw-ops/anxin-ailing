@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安心银龄 - AI金融反诈陪练与养老资金守护</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="安心银龄首页">
+      <span class="brand-mark">安</span>
+      <span>
+        <strong>安心银龄</strong>
+        <small>AI养老金融守护</small>
+      </span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#training">诈骗训练</a>
+      <a href="#assessment">风险测评</a>
+      <a href="#portrait">风险画像</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">AI反诈陪练 · 风险测评 · 家庭共护</p>
+        <h1>让老人练会识别骗局，守住养老钱。</h1>
+        <p class="lead">安心银龄面向老年人金融诈骗高发场景，提供类ChatGPT对话陪练、风险测评、风险画像与家庭守护建议，帮助老人从“知道反诈”走向“遇到骗局能做对”。</p>
+        <div class="entry-actions" aria-label="首页入口">
+          <a class="entry-button primary" href="#training">诈骗训练</a>
+          <a class="entry-button" href="#assessment">风险测评</a>
+          <a class="entry-button" href="#portrait">风险画像</a>
+        </div>
+      </div>
+
+      <div class="hero-device glass-card">
+        <div class="device-top">
+          <span>今日守护状态</span>
+          <b>观察</b>
+        </div>
+        <div class="hero-score">
+          <span>76</span>
+          <small>综合安全分</small>
+        </div>
+        <div class="mini-bars">
+          <label>亲情诈骗<i style="width: 68%"></i></label>
+          <label>高收益理财<i style="width: 82%"></i></label>
+          <label>冒充公检法<i style="width: 57%"></i></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-section" id="training">
+      <div class="section-head">
+        <p class="eyebrow">核心模块</p>
+        <h2>诈骗训练：类ChatGPT对话陪练</h2>
+        <p>AI扮演诈骗角色，老人选择应对方式，系统每一步即时反馈风险加减分和原因解释。</p>
+      </div>
+
+      <div class="training-layout">
+        <aside class="scenario-panel glass-card">
+          <h3>随机诈骗场景</h3>
+          <div class="random-scene fade-in" id="randomSceneCard"></div>
+          <div class="random-actions">
+            <button class="start-button" id="startTraining">开始训练</button>
+            <button class="swap-button" id="changeScenario">换一题</button>
+          </div>
+          <p class="scenario-hint">每次刷新页面都会自动抽取不同题目，也可以点击“换一题”重新生成。</p>
+          <div class="scenario-list" id="scenarioList"></div>
+        </aside>
+
+        <section class="chat-panel glass-card" aria-label="诈骗训练对话">
+          <div class="chat-header">
+            <div>
+              <span>AI正在扮演</span>
+              <strong id="roleName">银行客服</strong>
+            </div>
+            <b id="trainingScore">风险分 50</b>
+          </div>
+          <div class="chat-window" id="chatWindow"></div>
+          <div class="choice-grid" id="choiceGrid"></div>
+          <div class="feedback-box" id="feedbackBox">
+            请选择一个应对方式，系统会给出风险分变化和原因解释。
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="module-section" id="assessment">
+      <div class="section-head">
+        <p class="eyebrow">风险测评系统</p>
+        <h2>答题生成0-100风险评分</h2>
+        <p>根据用户在典型场景中的选择，输出安全、观察或高风险等级，并用进度条展示风险来源。</p>
+      </div>
+
+      <div class="assessment-layout">
+        <div class="quiz-panel glass-card">
+          <div class="quiz-progress">
+            <span id="quizStep">第1题 / 5题</span>
+            <button id="resetQuiz">重新测评</button>
+          </div>
+          <h3 id="quizQuestion">如果有人自称银行客服索要验证码，你会怎么做？</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+        </div>
+
+        <aside class="result-card glass-card">
+          <span class="result-label">风险评分</span>
+          <strong id="riskScore">0</strong>
+          <b id="riskLevel">待测评</b>
+          <div class="risk-meter">
+            <i id="riskMeter"></i>
+          </div>
+          <div class="radar">
+            <div class="radar-shape" id="radarShape"></div>
+            <span class="r1">公检法</span>
+            <span class="r2">理财</span>
+            <span class="r3">亲情</span>
+            <span class="r4">信息泄露</span>
+          </div>
+          <div class="family-report">
+            <div class="family-report-head">
+              <span>家庭守护建议</span>
+              <b id="guardianNeed">待测评</b>
+            </div>
+            <article class="alert-card" id="guardianAlert">
+              <span id="guardianTag">提醒状态</span>
+              <h3 id="guardianTitle">完成测评后生成建议</h3>
+              <p id="guardianAdvice">系统会根据风险等级判断是否需要提醒子女/监护人，并生成家庭风险提示建议。</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="module-section" id="portrait">
+      <div class="section-head">
+        <p class="eyebrow">风险画像页面</p>
+        <h2>老人容易被骗的类型一眼看清</h2>
+        <p>画像会根据训练与测评结果自动更新，帮助家庭和社区决定下一步宣教重点。</p>
+      </div>
+
+      <div class="portrait-grid">
+        <article class="portrait-card glass-card">
+          <span class="portrait-icon">警</span>
+          <h3>冒充公检法</h3>
+          <p>容易被“涉案调查、保密、资金核查”等权威话术影响。</p>
+          <div class="portrait-bar"><i style="width: 64%"></i></div>
+        </article>
+        <article class="portrait-card glass-card highlight">
+          <span class="portrait-icon">财</span>
+          <h3>高收益理财</h3>
+          <p>对“保本高收益、内部名额、养老专项产品”警惕性不足。</p>
+          <div class="portrait-bar"><i style="width: 82%"></i></div>
+        </article>
+        <article class="portrait-card glass-card">
+          <span class="portrait-icon">亲</span>
+          <h3>亲情诈骗</h3>
+          <p>面对冒充子女、AI换脸、紧急求助时容易先慌后判断。</p>
+          <div class="portrait-bar"><i style="width: 71%"></i></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>安心银龄</strong>
+      <span>科技守护养老金融安全</span>
+    </div>
+    <div class="footer-info">
+      <span>无锡太湖学院</span>
+      <a href="mailto:2413051238@qq.com">2413051238@qq.com</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
